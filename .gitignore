@@ -1,0 +1,8 @@
+.build/
+build/
+.env_prep
+toolset.json
+buildServerConfig.json
+.vscode/
+Sources/Presto/WiFiConfiguration.generated.swift
+.env

@@ -1,0 +1,4 @@
+module FirmwareBSP {
+    header "PrestoBSP.h"
+    export *
+}
