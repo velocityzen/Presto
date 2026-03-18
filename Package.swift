@@ -15,11 +15,8 @@ let package = Package(
         .target(
             name: "FirmwareBSP",
             path: "Firmware/BSP",
-            publicHeadersPath: "include",
-            cxxSettings: [
-                .define("PICO_CONFIG_HEADER", to: "presto_pico_config.h"),
-                .headerSearchPath("../BuildSupport/CMakeHarness"),
-            ]
+            sources: ["host/stub.c"],
+            publicHeadersPath: "include"
         ),
         .target(
             name: "Firmware",
@@ -48,6 +45,11 @@ let package = Package(
             name: "Presto",
             dependencies: ["Firmware", "PrestoUI"],
             path: "Sources/Presto"
+        ),
+        .testTarget(
+            name: "UITests",
+            dependencies: ["Firmware", "PrestoUI"],
+            path: "Tests/UITests"
         ),
     ],
     cxxLanguageStandard: .cxx17

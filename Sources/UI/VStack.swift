@@ -20,21 +20,39 @@ public struct VStack<Content: StackContent>: View, StackContent {
     }
 
     public func render(in rect: Rect, on frameBuffer: FrameBuffer) {
+        let contentSize = content.stackMeasure(axis: .vertical, in: rect.size, spacing: spacing)
+        let contentRect = childRect(
+            axis: .vertical,
+            alignment: alignment,
+            containerRect: rect,
+            childSize: contentSize,
+            mainAxisOffset: 0
+        )
+
         content.stackRender(
             axis: .vertical,
             alignment: alignment,
-            in: rect,
+            in: contentRect,
             on: frameBuffer,
             spacing: spacing
         )
     }
 
     public func action(at point: Point, in rect: Rect) -> ViewAction? {
-        content.stackAction(
+        let contentSize = content.stackMeasure(axis: .vertical, in: rect.size, spacing: spacing)
+        let contentRect = childRect(
+            axis: .vertical,
+            alignment: alignment,
+            containerRect: rect,
+            childSize: contentSize,
+            mainAxisOffset: 0
+        )
+
+        return content.stackAction(
             at: point,
             axis: .vertical,
             alignment: alignment,
-            in: rect,
+            in: contentRect,
             spacing: spacing
         )
     }

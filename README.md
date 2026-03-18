@@ -11,6 +11,7 @@ The repo root is the only package you build. `Sources/Presto` is the application
 - `Sources/Presto`: application code for the board firmware.
 - `Sources/UI`: small SwiftUI-style UI layer used by the app.
 - `Sources/UI/UI.md`: notes on adding new UI components.
+- `Tests/UITests`: Swift Testing-based host-side UI layout and control tests.
 - `Firmware`: reusable board-facing Swift API used by the app.
 - `Firmware/BSP`: C++ board support and hardware drivers.
 - `Firmware/BuildSupport/CMakeHarness`: local finalization harness that links the Swift static library with Pico SDK libraries and emits ELF/UF2 output.
@@ -55,6 +56,12 @@ Build the firmware from the repo root:
 
 ```bash
 bash build.sh
+```
+
+Run the host-side UI test suite:
+
+```bash
+swift test
 ```
 
 The build produces:

@@ -25,6 +25,23 @@ This folder contains the small UI layer used by the app firmware.
 - `VStack.swift`: vertical stack container.
 - `HStack.swift`: horizontal stack container.
 
+## Tests
+
+The host-side UI suite lives in `Tests/UITests` and uses Swift Testing.
+
+Use it for layout and hit-testing regressions:
+
+```bash
+swift test
+```
+
+The current tests cover:
+
+- `VStack` and `HStack` measurement and alignment
+- `.frame(...)` sizing and aligned hit-testing
+- `Text`, `Badge`, `Button`, and `Image` measurement
+- `@ViewBuilder` `if` / `else` layout behavior
+
 ## Rules For New Components
 
 - Put each public component in its own file.

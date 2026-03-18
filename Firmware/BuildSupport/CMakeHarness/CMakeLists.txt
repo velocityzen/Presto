@@ -1,10 +1,8 @@
-# Tell CMake where your external picotool binary is
+# Tell CMake where the external picotool binary is
 add_executable(picotool IMPORTED GLOBAL)
 set_target_properties(picotool PROPERTIES
     IMPORTED_LOCATION "${PICOTOOL_PATH}"
 )
-
-# Generated Cmake Pico project file
 
 cmake_minimum_required(VERSION 3.13)
 
@@ -31,7 +29,12 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable("${PROJECT_NAME}" shims.c)
+add_executable("${PROJECT_NAME}"
+    shims.c
+    "${CMAKE_CURRENT_LIST_DIR}/../../BSP/PrestoBSPEmbedded.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../../BSP/drivers/plasma/ws2812.cpp"
+    "${CMAKE_CURRENT_LIST_DIR}/../../BSP/drivers/st7701/st7701.cpp"
+)
 
 pico_set_program_name("${PROJECT_NAME}" "${PROJECT_NAME}")
 pico_set_program_version("${PROJECT_NAME}" "0.1")
@@ -42,6 +45,7 @@ pico_enable_stdio_usb("${PROJECT_NAME}" ${STDIO_USB})
 pico_enable_stdio_rtt("${PROJECT_NAME}" ${STDIO_RTT})
 
 target_compile_definitions("${PROJECT_NAME}" PRIVATE
+    PICO_CONFIG_HEADER=presto_pico_config.h
     PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=1
     PICO_ENTER_USB_BOOT_ON_EXIT=1
 )
@@ -59,6 +63,7 @@ target_link_libraries("${PROJECT_NAME}" pico_async_context_poll)
 # Add the standard include files to the build
 target_include_directories("${PROJECT_NAME}" PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/../../BSP/include
 )
 
 target_compile_options("${PROJECT_NAME}" PRIVATE

@@ -6,3 +6,4 @@ buildServerConfig.json
 .vscode/
 Sources/Presto/WiFiConfiguration.generated.swift
 .env
+.DS_Store
